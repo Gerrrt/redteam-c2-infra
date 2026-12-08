@@ -1,0 +1,7 @@
+---
+- name: Configure the disposable HTTPS redirectors (cloud)
+  hosts: redirectors
+  become: true
+  roles:
+    - common
+    - https_redirector

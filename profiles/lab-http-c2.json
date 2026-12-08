@@ -1,0 +1,21 @@
+{
+  "_comment": "Example Sliver HTTP C2 profile for the lab. The path and header here are the single source of truth shared by the implant config and the redirector rules (ADR 0003). Structure follows Sliver's HTTP C2 config; values are illustrative lab values, not an evasion profile.",
+  "implant_config": {
+    "jitter": 30,
+    "interval": 60
+  },
+  "server_config": {
+    "random_version_headers": false,
+    "headers": [
+      { "name": "X-Request-Id", "value": "", "probability": 100 }
+    ],
+    "cookies": ["session"],
+    "url_parameters": []
+  },
+  "paths": {
+    "poll": "/api/v2/telemetry",
+    "session": "/api/v2/telemetry",
+    "close": "/api/v2/telemetry"
+  },
+  "lab_note": "In a real engagement these values are tuned and the profile is rotated per engagement. In this public lab they are deliberately plain: the repo is about the infrastructure pattern, not a tuned evasion profile."
+}

@@ -1,0 +1,7 @@
+# Lab IaC: templates reference vars resolved at render time.
+skip_list:
+  - var-naming[no-role-prefix]   # shared C2-profile vars are intentionally global
+  - risky-shell-pipe
+warn_list:
+  - experimental
+  - command-instead-of-module

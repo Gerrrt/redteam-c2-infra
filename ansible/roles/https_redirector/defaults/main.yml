@@ -1,0 +1,11 @@
+---
+# Values here mirror the shared C2 profile in group_vars/all.yml (ADR 0003).
+c2_domain: "example-lab-domain.com"
+c2_match_path: "/api/v2/telemetry"
+c2_match_header_name: "X-Request-Id"
+decoy_redirect_url: "https://www.debian.org/"
+
+teamserver_wg_address: "10.99.0.1"
+teamserver_listener_port: 8443
+
+acme_email: "you@example.com"

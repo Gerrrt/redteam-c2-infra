@@ -1,0 +1,21 @@
+[Unit]
+Description=Sliver C2 team server (lab, {{ sliver_version }})
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User={{ sliver_user }}
+Group={{ sliver_user }}
+WorkingDirectory={{ sliver_install_dir }}
+ExecStart={{ sliver_install_dir }}/sliver-server daemon
+Restart=on-failure
+RestartSec=5
+# Hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths={{ sliver_install_dir }}
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

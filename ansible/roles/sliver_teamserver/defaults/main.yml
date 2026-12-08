@@ -1,0 +1,14 @@
+---
+# Pinned Sliver release (ADR 0004). Bump deliberately after reviewing the
+# release notes. Asset names follow BishopFox/sliver release conventions.
+sliver_version: "v1.5.43"
+sliver_server_url: "https://github.com/BishopFox/sliver/releases/download/{{ sliver_version }}/sliver-server_linux"
+sliver_install_dir: "/opt/sliver"
+sliver_user: "sliver"
+
+# C2 listener is bound to the WireGuard interface only — never 0.0.0.0.
+teamserver_wg_address: "10.99.0.1"
+teamserver_listener_port: 8443
+
+sliver_operators: []
+operator_config_dir: "./operators"

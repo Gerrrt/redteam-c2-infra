@@ -1,0 +1,57 @@
+---
+- name: Create sliver service user
+  ansible.builtin.user:
+    name: "{{ sliver_user }}"
+    system: true
+    shell: /usr/sbin/nologin
+    home: "{{ sliver_install_dir }}"
+    create_home: true
+
+- name: Download pinned sliver-server binary
+  ansible.builtin.get_url:
+    url: "{{ sliver_server_url }}"
+    dest: "{{ sliver_install_dir }}/sliver-server"
+    mode: "0755"
+    owner: "{{ sliver_user }}"
+    group: "{{ sliver_user }}"
+  # In an air-gapped lab, stage the binary out of band and skip this task.
+
+- name: Install sliver-server systemd unit
+  ansible.builtin.template:
+    src: sliver-server.service.j2
+    dest: /etc/systemd/system/sliver-server.service
+    mode: "0644"
+  notify: Restart sliver-server
+
+- name: Enable and start sliver-server
+  ansible.builtin.systemd:
+    name: sliver-server
+    enabled: true
+    state: started
+    daemon_reload: true
+
+- name: Generate multiplayer operator configs
+  ansible.builtin.command:
+    cmd: >
+      {{ sliver_install_dir }}/sliver-server operator
+      --name {{ item }}
+      --lhost {{ teamserver_wg_address }}
+      --save {{ sliver_install_dir }}/operators/{{ item }}.cfg
+    creates: "{{ sliver_install_dir }}/operators/{{ item }}.cfg"
+  loop: "{{ sliver_operators }}"
+  become: true
+  become_user: "{{ sliver_user }}"
+
+- name: Fetch operator configs to the control host (distribute out of band)
+  ansible.builtin.fetch:
+    src: "{{ sliver_install_dir }}/operators/{{ item }}.cfg"
+    dest: "{{ operator_config_dir }}/{{ item }}.cfg"
+    flat: true
+  loop: "{{ sliver_operators }}"
+
+- name: Reminder - start the HTTPS listener on the tunnel interface
+  ansible.builtin.debug:
+    msg: >
+      Team server is up. In sliver-client, start the listener bound to the
+      tunnel: `https --lhost {{ teamserver_wg_address }} --lport {{ teamserver_listener_port }}`.
+      Redirectors proxy matched traffic to it. Never bind the listener to 0.0.0.0.

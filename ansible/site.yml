@@ -1,0 +1,7 @@
+---
+# Full stand-up: team server first (so the listener exists), then redirectors.
+- name: Stand up the Sliver team server
+  import_playbook: teamserver.yml
+
+- name: Stand up the redirectors
+  import_playbook: redirectors.yml

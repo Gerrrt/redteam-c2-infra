@@ -1,0 +1,38 @@
+---
+- name: Install nginx and certbot
+  ansible.builtin.apt:
+    name:
+      - nginx
+      - certbot
+      - python3-certbot-nginx
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Obtain Let's Encrypt certificate for the C2 domain
+  ansible.builtin.command:
+    cmd: >
+      certbot certonly --nginx --non-interactive --agree-tos
+      -m {{ acme_email }} -d {{ inventory_hostname_short }}.{{ c2_domain }}
+    creates: "/etc/letsencrypt/live/{{ inventory_hostname_short }}.{{ c2_domain }}/fullchain.pem"
+
+- name: Install the filtered C2 redirector vhost
+  ansible.builtin.template:
+    src: nginx-c2.conf.j2
+    dest: "/etc/nginx/sites-available/c2-redirector.conf"
+    mode: "0644"
+    validate: "nginx -t -c /etc/nginx/nginx.conf"
+  notify: Reload nginx
+
+- name: Enable the redirector vhost
+  ansible.builtin.file:
+    src: "/etc/nginx/sites-available/c2-redirector.conf"
+    dest: "/etc/nginx/sites-enabled/c2-redirector.conf"
+    state: link
+  notify: Reload nginx
+
+- name: Remove the default nginx vhost
+  ansible.builtin.file:
+    path: /etc/nginx/sites-enabled/default
+    state: absent
+  notify: Reload nginx

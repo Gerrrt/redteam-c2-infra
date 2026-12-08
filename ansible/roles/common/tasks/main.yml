@@ -1,0 +1,38 @@
+---
+# Baseline hardening applied to every host, lab or cloud.
+
+- name: Set authorized-use message of the day
+  ansible.builtin.copy:
+    dest: /etc/motd
+    mode: "0644"
+    content: |
+      Authorized red-team lab infrastructure. Access and use are limited to
+      the scope recorded for this engagement. If that does not describe you,
+      disconnect now.
+
+- name: Disable SSH password authentication and root password login
+  ansible.builtin.lineinfile:
+    path: /etc/ssh/sshd_config
+    regexp: "{{ item.regexp }}"
+    line: "{{ item.line }}"
+    validate: "/usr/sbin/sshd -t -f %s"
+  loop:
+    - regexp: '^#?PasswordAuthentication'
+      line: 'PasswordAuthentication no'
+    - regexp: '^#?PermitRootLogin'
+      line: 'PermitRootLogin prohibit-password'
+    - regexp: '^#?ChallengeResponseAuthentication'
+      line: 'ChallengeResponseAuthentication no'
+  notify: Restart ssh
+
+- name: Ensure unattended-upgrades is present
+  ansible.builtin.apt:
+    name: unattended-upgrades
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Install WireGuard (tunnel between tiers)
+  ansible.builtin.apt:
+    name: wireguard
+    state: present

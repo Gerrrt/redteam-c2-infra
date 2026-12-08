@@ -1,0 +1,13 @@
+# Copy to terraform.tfvars and fill in. terraform.tfvars is .gitignored.
+# The DO token is best supplied as: export DIGITALOCEAN_TOKEN=xxxx
+
+project_name         = "redteam-c2-lab"
+region               = "nyc3"
+droplet_size         = "s-1vcpu-1gb"
+redirector_count     = 1
+
+c2_domain            = "example-lab-domain.com"   # a domain you own, in DO DNS
+redirector_subdomain = "cdn"
+
+ssh_key_fingerprint  = "aa:bb:cc:dd:..."          # key already in your DO account
+operator_cidr        = "203.0.113.10/32"          # your operator IP /32, never 0.0.0.0/0

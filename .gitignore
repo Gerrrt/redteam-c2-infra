@@ -1,0 +1,38 @@
+# Authorization artifact — real scope files never get committed.
+SCOPE.md
+
+# Terraform
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+terraform.tfvars
+*.auto.tfvars
+crash.log
+override.tf
+override.tf.json
+
+# Ansible
+inventory.ini
+group_vars/all.yml
+*.retry
+.vault_pass
+
+# Secrets / keys / operator configs — never in the repo
+*.pem
+*.key
+*_rsa
+*.ovpn
+*.conf.operator
+operators/
+*.cfg.operator
+sliver-operator-*.cfg
+*.p12
+
+# Loot / engagement output must never reach version control
+loot/
+downloads/
+engagement-*/
+
+# Tool caches
+.ansible/

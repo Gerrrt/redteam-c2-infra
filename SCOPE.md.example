@@ -1,0 +1,34 @@
+# Engagement scope
+
+> Copy this to `SCOPE.md` and fill it in **before** anything else runs. The
+> stand-up (`make preflight`) refuses to proceed if this file is missing. This
+> is the first artifact of the engagement; everything else in the directory is
+> younger than it.
+
+## Authorization
+
+- **Authorized by:** <name / role — who signed off>
+- **Authorization reference:** <contract / ROE / lab charter / ticket>
+- **Window:** <start> to <end> (times are when testing may run at all)
+
+## In scope
+
+- Hosts / CIDRs: <explicit list — this is a lab range you own or are authorized to test>
+- Domains: <C2 domains registered for this engagement>
+- Techniques permitted: <e.g. initial access simulation, lateral movement, persistence — within the lab>
+
+## Explicitly out of scope
+
+- <ranges, hosts, data, or techniques that are off-limits even inside the window>
+- Anything not listed under "In scope" is out of scope by default.
+
+## C2 infrastructure for this engagement
+
+- Team server (lab): <hostname / VLAN>
+- Redirector domains: <fqdns>
+- Decoy redirect target: <benign URL unrelated traffic is sent to>
+
+## Notes
+
+- This is a **lab** engagement. No production system, and no system not owned by
+  the operator or named above, is in scope under any reading of this file.
